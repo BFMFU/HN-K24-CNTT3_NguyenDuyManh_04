@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách Tàu Vũ Trụ</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+    <div class="container">
+        <h2>Danh sách tàu vũ trụ</h2>
+
+        <form th:action="@{/}" method="get">
+            <input type="text" name="keyword" placeholder="Tìm kiếm theo tên hoặc nhà sản xuất" class="form-control mb-2" th:value="${keyword}">
+            <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+        </form>
+        <br>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+            <a th:href="@{/create}">Thêm mới</a>
+            <a th:href="@{/init}" onclick="return confirm('Xác nhận tạo lại dữ liệu mẫu ?')">Khởi tạo lại dữ liệu mẫu</a>
+        </div>
+        <table class="table table-bordered table-striped">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Manufacturer</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+            <tr th:if="${list.totalElements==0}">
+                <td colspan="5"> Hiện chưa có cuốn sách nào trong cửa hàng</td>
+            </tr>
+            <tr th:each="s:${list}">
+                <td th:text="${s.id}"></td>
+                <td th:text="${s.name}"></td>
+                <td th:text="${s.manufacturer}"></td>
+                <td th:text="${#temporals.format(s.launchDate, 'dd/MM/yyyy')}"></td>
+                <td>
+                    <a th:href="@{/edit/{id}(id=${s.id})}">Edit</a>
+                    <a th:href="@{/delete/{id}(id=${s.id})}" onclick="return confirm('Bạn chắc chắn muốn xóa?')">Delete</a>
+                </td>
+            </tr>
+        </table>
+        <div class="pagination">
+            <a th:if="${list.hasPrevious()}" th:href="@{/(page=${list.number - 1}, keyword=${keyword})}">Previous</a>
+            <span th:each="i : ${#numbers.sequence(0, list.totalPages - 1)}"> |
+                <a th:href="@{/(page=${i}, keyword=${keyword})}" th:text="${i + 1}" th:style="${i==list.number}? 'font-weight:bold':''"></a> |
+            </span>
+            <a th:if="${list.hasNext()}" th:href="@{/(page=${list.number + 1}, keyword=${keyword})}"> Next</a>
+        </div>
+    </div>
+
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>

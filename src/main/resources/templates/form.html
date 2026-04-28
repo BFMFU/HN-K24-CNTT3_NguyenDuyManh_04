@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thêm mới Tàu Vũ Trụ</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+    <div class="container">
+        <h2>Thêm mới tàu vũ trụ</h2>
+        <form th:action="@{/save}" th:object="${spacecraft}"  method="post">
+            <div class="form-group">
+                <label for="name">Tên tàu vũ trụ:</label>
+                <input type="text" class="form-control" id="name" placeholder="Nhập tên tàu vũ trụ" th:field="*{name}" required>
+                <div th:errors="*{name}" class="error"></div>
+            </div>
+            <div class="form-group">
+                <label for="manufacturer">Nhà sản xuất:</label>
+                <input type="text" class="form-control" id="manufacturer" placeholder="Nhập tên tàu vũ trụ" th:field="*{manufacturer}" required>
+                <div th:errors="*{manufacturer}" class="error"></div>
+            </div>
+            <div class="form-group">
+                <label for="launchDate">Ngày Phóng:</label>
+                <input type="date" class="form-control" id="launchDate" placeholder="Nhập tên tàu vũ trụ" th:field="*{launchDate}" required>
+                <div th:errors="*{launchDate}" class="error"></div>
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Lưu</button>
+                <button type="reset" class="btn btn-secondary">Reset</button>
+            </div>
+        </form>
+        <a th:href="@{/}">Quay Lại ...</a>
+    </div>
+
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>
